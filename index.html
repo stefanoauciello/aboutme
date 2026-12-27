@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Stefano Auciello - Senior Software Engineer</title>
+    <script>
+      (function () {
+        var theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
     <link rel="canonical" href="https://stefanoauciello.github.io/aboutme/" />
     <meta name="robots" content="index, follow" />
     <meta

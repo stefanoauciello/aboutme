@@ -64,6 +64,7 @@ function Navbar() {
                   SA
                 </Link>
                 <motion.button
+                  type="button"
                   aria-label="Close navigation"
                   onClick={() => setOpen(false)}
                   whileHover={{ rotate: 90, scale: 1.1 }}
@@ -241,6 +242,7 @@ function Navbar() {
 
             {/* Mobile Drawer Trigger */}
             <motion.button
+              type="button"
               aria-label={open ? 'Close navigation' : 'Open navigation'}
               aria-expanded={open}
               aria-controls="mobile-navigation"

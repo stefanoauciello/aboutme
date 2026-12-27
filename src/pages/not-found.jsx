@@ -23,7 +23,7 @@ export default function NotFound() {
           <h2 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">
             Lost in Cyberspace?
           </h2>
-          <p className="text-sm text-slate-650 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             Don&apos;t worry! You can return to the homepage.
           </p>
         </div>

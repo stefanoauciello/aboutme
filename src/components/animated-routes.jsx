@@ -1,6 +1,18 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+
+const BASE_TITLE = 'Stefano Auciello';
+const ROUTE_TITLES = {
+  '/': `${BASE_TITLE} - Senior Software Engineer`,
+  '/about': `About | ${BASE_TITLE}`,
+  '/experience': `Experience | ${BASE_TITLE}`,
+  '/certification': `Certifications | ${BASE_TITLE}`,
+  '/certifications': `Certifications | ${BASE_TITLE}`,
+  '/skill': `Skills | ${BASE_TITLE}`,
+  '/skills': `Skills | ${BASE_TITLE}`,
+  '/contact': `Contact | ${BASE_TITLE}`,
+};
 
 // Lazy-loaded pages for optimal bundle splitting
 const Home = lazy(() => import('../pages/home'));
@@ -21,6 +33,12 @@ function PageLoader() {
 
 function AnimatedRoutes() {
   const location = useLocation();
+
+  useEffect(() => {
+    document.title =
+      ROUTE_TITLES[location.pathname] || `404 - Page Not Found | ${BASE_TITLE}`;
+  }, [location.pathname]);
+
   return (
     <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
       <motion.div

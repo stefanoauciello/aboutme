@@ -62,6 +62,8 @@ Thumbs.db
 /coverage
 /jest.config.js
 /jest.setup.js
+/playwright-report/
+/test-results/
 
 # Linting
 /.eslintcache

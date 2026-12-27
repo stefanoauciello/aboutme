@@ -96,7 +96,7 @@ function Experience() {
                     <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
                       {job.company}
                     </h3>
-                    <span className="text-xs font-semibold text-slate-550 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full w-fit">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full w-fit">
                       {job.period ||
                         job.role.split('(')[1]?.replace(')', '').trim() ||
                         ''}
@@ -114,7 +114,7 @@ function Experience() {
                   )}
 
                   <p
-                    className={`text-sm sm:text-base text-slate-650 dark:text-slate-350 ${job.secondrole ? 'mt-2' : 'mt-3'} leading-relaxed whitespace-pre-line`}
+                    className={`text-sm sm:text-base text-slate-600 dark:text-slate-300 ${job.secondrole ? 'mt-2' : 'mt-3'} leading-relaxed whitespace-pre-line`}
                   >
                     {job.description}
                   </p>
@@ -130,7 +130,7 @@ function Experience() {
                           ?.replace(')', '')
                           .trim() || ''}
                       </p>
-                      <p className="text-sm sm:text-base text-slate-650 dark:text-slate-350 mt-2 leading-relaxed">
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                         {job.seconddescription}
                       </p>
                     </div>
@@ -149,7 +149,7 @@ function Experience() {
                           aria-hidden="true"
                           className="w-4 h-4 object-contain"
                         />
-                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-350">
+                        <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                           {label}
                         </span>
                       </div>

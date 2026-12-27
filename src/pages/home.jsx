@@ -150,10 +150,10 @@ function Home() {
                 <Icon size={24} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-850 dark:text-slate-100">
+                <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">
                   {pillar.title}
-                </h3>
-                <p className="text-sm text-slate-650 dark:text-slate-400 mt-1 leading-relaxed">
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                   {pillar.desc}
                 </p>
               </div>

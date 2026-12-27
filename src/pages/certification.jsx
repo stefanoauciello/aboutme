@@ -78,7 +78,7 @@ function Certification() {
                   />
                 </div>
 
-                <h3 className="font-bold text-slate-850 dark:text-slate-100 text-sm sm:text-base leading-snug">
+                <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-snug">
                   {cert.title}
                 </h3>
               </div>

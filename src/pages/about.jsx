@@ -57,7 +57,7 @@ function About() {
       {/* Intro section */}
       <div className="grid md:grid-cols-12 gap-8 items-start mt-8">
         <motion.div
-          className="md:col-span-8 space-y-4 text-base sm:text-lg text-slate-650 dark:text-slate-350"
+          className="md:col-span-8 space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300"
           initial="hidden"
           animate="visible"
         >
@@ -65,9 +65,10 @@ function About() {
             `I am a Senior Software Engineer with a deep passion for building robust distributed systems, implementing event-driven architectures, and driving cloud transformations. Over my career, I've designed and automated microservices stacks supporting millions of customers, re-engineered database versioning controls, and successfully migrated monolithic platforms to AWS cloud-native configurations.`,
             `Currently, at Generali's Digital Center of Excellence, I focus on decomposing legacy systems into scalable, fully-automated AWS serverless products. I believe that engineering is not just about writing code, but about designing solutions that last, scale, and deliver real value to the business and its end-users.`,
             `While working full-time, I continue to expand my academic knowledge and technical certifications. My ultimate goal is to act as a catalyst for technical innovation in any team I join, guiding products from initial business analysis all the way to production delivery.`,
-          ].map((text) => (
+          ].map((text, idx) => (
             <motion.p
               key={text}
+              custom={idx}
               variants={animations.itemVariants}
               className="leading-relaxed"
             >
@@ -124,10 +125,10 @@ function About() {
                 <div className="p-3 bg-secondary-500/10 text-secondary-500 dark:text-secondary-400 rounded-xl">
                   <Icon size={20} />
                 </div>
-                <h4 className="font-bold text-slate-850 dark:text-slate-150 text-base">
+                <h4 className="font-bold text-slate-800 dark:text-slate-100 text-base">
                   {item.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-550 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                   {item.text}
                 </p>
               </motion.div>

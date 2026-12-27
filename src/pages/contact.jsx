@@ -1,5 +1,5 @@
 // src/pages/Contact.jsx
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FaEnvelope,
   FaLinkedin,
@@ -35,11 +35,27 @@ const contactInfo = [
 
 function Contact() {
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef(null);
 
-  const handleCopy = (text) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+      }
+      resetTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -74,7 +90,7 @@ function Contact() {
                           ? undefined
                           : 'noopener noreferrer'
                       }
-                      className="font-bold text-slate-800 dark:text-slate-100 hover:text-primary-600 dark:hover:text-primary-450 transition text-sm sm:text-base break-words block mt-1"
+                      className="font-bold text-slate-800 dark:text-slate-100 hover:text-primary-600 dark:hover:text-primary-400 transition text-sm sm:text-base break-words block mt-1"
                     >
                       {item.text}
                     </a>
@@ -86,6 +102,7 @@ function Contact() {
                 </div>
                 {item.copyable && (
                   <button
+                    type="button"
                     onClick={() => handleCopy(item.text)}
                     className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg transition self-center cursor-pointer"
                     title="Copy email to clipboard"
@@ -104,7 +121,7 @@ function Contact() {
         </div>
 
         <div className="mt-8 glass-card p-5 text-center bg-slate-50/50 dark:bg-slate-900/30">
-          <p className="text-sm text-slate-550 dark:text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Based in the Milan area, Italy. Available for remote collaboration
             and cloud transformation engineering roles.
           </p>
